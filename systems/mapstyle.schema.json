@@ -351,7 +351,7 @@
             8,
             4
           ],
-          "description": "Dash and gap in pixels of the leg drawn while an aircraft is off its plan laterally. Empty draws it solid; exactly one number is not valid."
+          "description": "Dash and gap in pixels of the line drawn along the ground track while the aircraft has an assigned heading. Empty draws it solid; exactly one number is not valid."
         }
       },
       "additionalProperties": false,
