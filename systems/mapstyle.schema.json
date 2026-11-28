@@ -355,8 +355,8 @@
         },
         "headingLegEnabled": {
           "type": "boolean",
-          "default": true,
-          "description": "Whether an aircraft with an assigned heading draws the line along its ground track for 10 minutes in place of the leader. False, it draws as any other aircraft: a solid leader to its next fix, then the route. Drawn unless set false."
+          "default": false,
+          "description": "Whether an aircraft with an assigned heading draws a dashed line along its ground track for 10 minutes in place of the line to its next fix, as TopSky's heading mode. False, it draws as any other aircraft: a solid line to its next fix, then the route. Off unless set true."
         }
       },
       "additionalProperties": false,
