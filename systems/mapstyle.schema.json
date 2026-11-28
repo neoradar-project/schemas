@@ -352,6 +352,11 @@
             4
           ],
           "description": "Dash and gap in pixels of the line drawn along the ground track while the aircraft has an assigned heading. Empty draws it solid; exactly one number is not valid."
+        },
+        "headingLegEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether an aircraft with an assigned heading draws the line along its ground track for 10 minutes in place of the leader. False, it draws as any other aircraft: a solid leader to its next fix, then the route. Drawn unless set false."
         }
       },
       "additionalProperties": false,
