@@ -5,6 +5,10 @@
       "type": "string",
       "description": "JSON schema to validate this file"
     },
+    "theme": {
+      "type": "string",
+      "description": "The theme this system suggests, by name. The client applies it only while the controller has chosen no theme and pinned none to this system. The package's own theme of that name is taken first (a file in its themes folder), then a built-in theme, then one the controller installed. A name the client has none of is told in client.log and the client draws in Default."
+    },
     "rdf": {
       "type": "object",
       "properties": {
@@ -976,7 +980,7 @@
       "description": "Map style laid over this one for a view whose profile names the screen type: a map of screen type names, as a profile's screenType key writes them, to the keys that differ on that screen type. A block is merged key by key, so a screenType writes only what it changes; a list or a value replaces the base one whole.",
       "additionalProperties": {
         "type": "object",
-        "description": "The mapstyle keys this screen type changes, merged over the base: any key a mapstyle takes but screenTypes.",
+        "description": "The mapstyle keys this screen type changes, merged over the base: any key a mapstyle takes but screenTypes and theme, which are read at the top of the file only.",
         "allOf": [
           {
             "$ref": "#"
