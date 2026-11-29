@@ -351,7 +351,26 @@
             8,
             4
           ],
-          "description": "Dash and gap in pixels of the leg drawn while an aircraft is off its plan laterally. Empty draws it solid; exactly one number is not valid."
+          "description": "Dash and gap in pixels of the line drawn along the ground track while the aircraft has an assigned heading. Empty draws it solid; exactly one number is not valid."
+        },
+        "headingLegEnabled": {
+          "type": "boolean",
+          "default": false,
+          "description": "Whether an aircraft with an assigned heading draws a dashed line along its ground track for headingLegMinutes, then dashed back to the route at the fix headingRejoinMaxTurnDeg allows, in place of the line to its next fix. False, it draws as any other aircraft: a solid line to its next fix, then the route. Off unless set true."
+        },
+        "headingLegMinutes": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 60,
+          "default": 10,
+          "description": "Minutes of flight at the ground speed the heading line runs along the ground track while the aircraft has an assigned heading. Read only while headingLegEnabled is true."
+        },
+        "headingRejoinMaxTurnDeg": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 180,
+          "default": 90,
+          "description": "From the heading line's end, the line turns back to the first route fix ahead, from the next fix on, whose bearing from there is less than this many degrees off the ground track; the fixes before it are not drawn and the route runs on from it. With no such fix only the heading line is drawn. Read only while headingLegEnabled is true."
         }
       },
       "additionalProperties": false,
