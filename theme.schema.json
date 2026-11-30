@@ -5,15 +5,20 @@
   "type": "object",
   "properties": {
     "$schema": {
-      "type": "string",
-      "description": "The address of this schema, so an editor offers completion and checks the file as it is written."
+      "description": "The address of this schema, so an editor offers completion and checks the file as it is written. The client reads no value of it."
     },
     "name": {
-      "type": "string",
+      "type": [
+        "string",
+        "null"
+      ],
       "description": "The theme's name for the logs. The Theme list names a theme by its file name, not by this."
     },
     "description": {
-      "type": "string",
+      "type": [
+        "string",
+        "null"
+      ],
       "description": "A line saying what the theme looks like."
     },
     "colors": {
@@ -29,13 +34,45 @@
       "$ref": "#/definitions/icons"
     }
   },
+  "patternProperties": {
+    "^[nN][aA][mM][eE]$": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The theme's name for the logs. The Theme list names a theme by its file name, not by this."
+    },
+    "^[dD][eE][sS][cC][rR][iI][pP][tT][iI][oO][nN]$": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "A line saying what the theme looks like."
+    },
+    "^[cC][oO][lL][oO][rR][sS]$": {
+      "$ref": "#/definitions/colors"
+    },
+    "^[cC][oO][mM][pP][oO][nN][eE][nN][tT][sS]$": {
+      "$ref": "#/definitions/components"
+    },
+    "^[lL][aA][yY][oO][uU][tT]$": {
+      "$ref": "#/definitions/layout"
+    },
+    "^[iI][cC][oO][nN][sS]$": {
+      "$ref": "#/definitions/icons"
+    }
+  },
   "definitions": {
     "colour-value": {
-      "description": "#RGB, #ARGB, #RRGGBB or #AARRGGBB, or a named colour such as White.",
+      "description": "#RGB, #ARGB, #RRGGBB or #AARRGGBB, rgb(), rgba(), hsl(), hsla(), hsv() or hsva(), or a named colour such as White. A name the client does not know is not marked here.",
       "anyOf": [
         {
           "type": "string",
-          "pattern": "^#([0-9A-Fa-f]{3,4}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+          "pattern": "^#([\\s0-9A-Fa-f]{3,4}|[\\s0-9A-Fa-f]{6}|[\\s0-9A-Fa-f]{8})$"
+        },
+        {
+          "type": "string",
+          "pattern": "^([Rr][Gg][Bb]|[Hh][Ss][LlVv])[Aa]?\\([^(),]*(,[^(),]*){2,3}\\)\\s*$"
         },
         {
           "type": "string",
@@ -2574,7 +2611,7 @@
       "minLength": 1
     },
     "property-font": {
-      "description": "font: A font face name: Inter (the default), Roboto Mono or Cascadia Mono as shipped with the client, an alias a loaded package gives one of its fonts, or a face installed on this machine. A face found nowhere draws in Inter.",
+      "description": "font: A font face name: Inter (the default), Roboto Mono or Cascadia Mono as shipped with the client, an alias a loaded package gives one of its fonts, or a face installed on this machine. A name found nowhere is refused, and the property keeps the default theme's face. A common system font this machine lacks, such as Segoe UI on a Mac, draws in Inter.",
       "allOf": [
         {
           "$ref": "#/definitions/face"
@@ -2653,6 +2690,11 @@
         }
       ]
     },
+    "composite-accent-none": {
+      "type": "object",
+      "description": "accent has no field here, so only an empty object is read.",
+      "maxProperties": 0
+    },
     "part-titleBar-clock": {
       "type": "object",
       "description": "The clock part of the titleBar.",
@@ -2692,6 +2734,9 @@
         },
         "width": {
           "$ref": "#/definitions/property-width"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -2730,6 +2775,9 @@
         },
         "^[wW][iI][dD][tT][hH]$": {
           "$ref": "#/definitions/property-width"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -2761,6 +2809,9 @@
         },
         "clock": {
           "$ref": "#/definitions/part-titleBar-clock"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -2787,6 +2838,9 @@
         },
         "^[cC][lL][oO][cC][kK]$": {
           "$ref": "#/definitions/part-titleBar-clock"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -2836,6 +2890,11 @@
         }
       ]
     },
+    "composite-border-none": {
+      "type": "object",
+      "description": "border has no field here, so only an empty object is read.",
+      "maxProperties": 0
+    },
     "part-insetHeader-icon": {
       "type": "object",
       "description": "The icon part of the insetHeader.",
@@ -2848,6 +2907,12 @@
         },
         "visible": {
           "$ref": "#/definitions/property-visible"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -2859,6 +2924,12 @@
         },
         "^[vV][iI][sS][iI][bB][lL][eE]$": {
           "$ref": "#/definitions/property-visible"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -2910,6 +2981,12 @@
         },
         "visible": {
           "$ref": "#/definitions/property-visible"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -2933,6 +3010,12 @@
         },
         "^[vV][iI][sS][iI][bB][lL][eE]$": {
           "$ref": "#/definitions/property-visible"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -2967,6 +3050,9 @@
         },
         "title": {
           "$ref": "#/definitions/part-insetHeader-title"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -2996,6 +3082,9 @@
         },
         "^[tT][iI][tT][lL][eE]$": {
           "$ref": "#/definitions/part-insetHeader-title"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3040,11 +3129,17 @@
       "properties": {
         "border": {
           "$ref": "#/definitions/composite-border-width-color"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
         "^[bB][oO][rR][dD][eE][rR]$": {
           "$ref": "#/definitions/composite-border-width-color"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3070,6 +3165,9 @@
         },
         "outline": {
           "$ref": "#/definitions/part-toolWindow-outline"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3090,6 +3188,9 @@
         },
         "^[oO][uU][tT][lL][iI][nN][eE]$": {
           "$ref": "#/definitions/part-toolWindow-outline"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3140,6 +3241,12 @@
         },
         "visible": {
           "$ref": "#/definitions/property-visible"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3151,6 +3258,12 @@
         },
         "^[vV][iI][sS][iI][bB][lL][eE]$": {
           "$ref": "#/definitions/property-visible"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3179,6 +3292,12 @@
         },
         "visible": {
           "$ref": "#/definitions/property-visible"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3202,6 +3321,12 @@
         },
         "^[vV][iI][sS][iI][bB][lL][eE]$": {
           "$ref": "#/definitions/property-visible"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3236,6 +3361,9 @@
         },
         "title": {
           "$ref": "#/definitions/part-toolWindowHeader-title"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3265,6 +3393,9 @@
         },
         "^[tT][iI][tT][lL][eE]$": {
           "$ref": "#/definitions/part-toolWindowHeader-title"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3315,6 +3446,12 @@
         },
         "visible": {
           "$ref": "#/definitions/property-visible"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3326,6 +3463,12 @@
         },
         "^[vV][iI][sS][iI][bB][lL][eE]$": {
           "$ref": "#/definitions/property-visible"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3345,6 +3488,12 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-nested"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3359,6 +3508,12 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-nested"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3375,6 +3530,12 @@
         },
         "visible": {
           "$ref": "#/definitions/property-visible"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3386,6 +3547,12 @@
         },
         "^[vV][iI][sS][iI][bB][lL][eE]$": {
           "$ref": "#/definitions/property-visible"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3408,6 +3575,12 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3425,6 +3598,12 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3438,6 +3617,12 @@
         },
         "text": {
           "$ref": "#/definitions/property-text"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3446,6 +3631,12 @@
         },
         "^[tT][eE][xX][tT]$": {
           "$ref": "#/definitions/property-text"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3462,6 +3653,12 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-nested-2"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3473,6 +3670,12 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-nested-2"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3486,6 +3689,12 @@
         },
         "text": {
           "$ref": "#/definitions/property-text"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3494,6 +3703,12 @@
         },
         "^[tT][eE][xX][tT]$": {
           "$ref": "#/definitions/property-text"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3513,6 +3728,12 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-2"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3527,6 +3748,12 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-2"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3564,6 +3791,9 @@
         },
         "opacity": {
           "$ref": "#/definitions/property-opacity"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3581,6 +3811,9 @@
         },
         "^[oO][pP][aA][cC][iI][tT][yY]$": {
           "$ref": "#/definitions/property-opacity"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3606,6 +3839,9 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-nested-3"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3626,6 +3862,9 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-nested-3"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3648,6 +3887,9 @@
         },
         "opacity": {
           "$ref": "#/definitions/property-opacity"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3665,6 +3907,9 @@
         },
         "^[oO][pP][aA][cC][iI][tT][yY]$": {
           "$ref": "#/definitions/property-opacity"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3708,6 +3953,9 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-3"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3746,6 +3994,9 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-3"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3802,6 +4053,12 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3819,6 +4076,12 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3844,6 +4107,12 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-2"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3864,6 +4133,12 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-2"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3883,6 +4158,9 @@
         },
         "radius": {
           "$ref": "#/definitions/property-radius"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3897,6 +4175,9 @@
         },
         "^[rR][aA][dD][iI][uU][sS]$": {
           "$ref": "#/definitions/property-radius"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3919,6 +4200,9 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-nested-4"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3936,6 +4220,9 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-nested-4"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -3955,6 +4242,9 @@
         },
         "radius": {
           "$ref": "#/definitions/property-radius"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -3969,6 +4259,9 @@
         },
         "^[rR][aA][dD][iI][uU][sS]$": {
           "$ref": "#/definitions/property-radius"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -4009,6 +4302,9 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-4"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -4044,6 +4340,9 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-4"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -4698,11 +4997,23 @@
       "properties": {
         "text": {
           "$ref": "#/definitions/property-text"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
         "^[tT][eE][xX][tT]$": {
           "$ref": "#/definitions/property-text"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -4716,6 +5027,12 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-nested-6"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -4724,6 +5041,12 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-nested-6"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -4734,11 +5057,23 @@
       "properties": {
         "text": {
           "$ref": "#/definitions/property-text"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
         "^[tT][eE][xX][tT]$": {
           "$ref": "#/definitions/property-text"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -4755,6 +5090,12 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-6"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -4766,6 +5107,12 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-6"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -4800,6 +5147,9 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-3"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -4829,6 +5179,9 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-3"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -5198,6 +5551,12 @@
         },
         "visible": {
           "$ref": "#/definitions/property-visible"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -5209,6 +5568,12 @@
         },
         "^[vV][iI][sS][iI][bB][lL][eE]$": {
           "$ref": "#/definitions/property-visible"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -5231,6 +5596,12 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-nested"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -5248,6 +5619,12 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-nested"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -5273,6 +5650,12 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -5293,6 +5676,12 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -5330,6 +5719,9 @@
         },
         "case": {
           "$ref": "#/definitions/property-case"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -5362,6 +5754,9 @@
         },
         "^[cC][aA][sS][eE]$": {
           "$ref": "#/definitions/property-case"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -5399,6 +5794,9 @@
         },
         "case": {
           "$ref": "#/definitions/property-case"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -5431,6 +5829,9 @@
         },
         "^[cC][aA][sS][eE]$": {
           "$ref": "#/definitions/property-case"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -5474,6 +5875,9 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-nested-7"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -5512,6 +5916,9 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-nested-7"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -5552,6 +5959,9 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-nested-7"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -5587,6 +5997,9 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-nested-7"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -5624,6 +6037,9 @@
         },
         "case": {
           "$ref": "#/definitions/property-case"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -5656,6 +6072,9 @@
         },
         "^[cC][aA][sS][eE]$": {
           "$ref": "#/definitions/property-case"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -5705,6 +6124,9 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-7"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -5749,6 +6171,9 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-7"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -6185,6 +6610,9 @@
         },
         "visible": {
           "$ref": "#/definitions/property-visible"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -6202,6 +6630,9 @@
         },
         "^[vV][iI][sS][iI][bB][lL][eE]$": {
           "$ref": "#/definitions/property-visible"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -6245,6 +6676,9 @@
         },
         "visible": {
           "$ref": "#/definitions/property-visible"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -6283,6 +6717,9 @@
         },
         "^[vV][iI][sS][iI][bB][lL][eE]$": {
           "$ref": "#/definitions/property-visible"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -6317,6 +6754,9 @@
         },
         "label": {
           "$ref": "#/definitions/part-toolbarGroup-label"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -6346,6 +6786,9 @@
         },
         "^[lL][aA][bB][eE][lL]$": {
           "$ref": "#/definitions/part-toolbarGroup-label"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -6416,6 +6859,9 @@
         },
         "title": {
           "$ref": "#/definitions/group-toolbarGroup"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -6481,6 +6927,9 @@
         },
         "^[tT][iI][tT][lL][eE]$": {
           "$ref": "#/definitions/group-toolbarGroup"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -6564,6 +7013,9 @@
         },
         "width": {
           "$ref": "#/definitions/property-width"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -6608,6 +7060,9 @@
         },
         "^[wW][iI][dD][tT][hH]$": {
           "$ref": "#/definitions/property-width"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -6661,6 +7116,12 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-nested-2"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -6675,6 +7136,12 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-nested-2"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -6691,6 +7158,12 @@
         },
         "visible": {
           "$ref": "#/definitions/property-visible"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -6702,6 +7175,12 @@
         },
         "^[vV][iI][sS][iI][bB][lL][eE]$": {
           "$ref": "#/definitions/property-visible"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -6724,6 +7203,12 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-9"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -6741,6 +7226,12 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-9"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -6763,6 +7254,12 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-9"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -6780,6 +7277,12 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-9"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -6802,6 +7305,12 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-9"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -6819,6 +7328,12 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-9"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7163,6 +7678,9 @@
         },
         "text": {
           "$ref": "#/definitions/property-text"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7183,6 +7701,9 @@
         },
         "^[tT][eE][xX][tT]$": {
           "$ref": "#/definitions/property-text"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7217,6 +7738,9 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-11"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7246,6 +7770,9 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-11"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7262,6 +7789,9 @@
         },
         "radius": {
           "$ref": "#/definitions/property-radius"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7273,6 +7803,9 @@
         },
         "^[rR][aA][dD][iI][uU][sS]$": {
           "$ref": "#/definitions/property-radius"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7307,6 +7840,9 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-12"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7336,6 +7872,9 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-12"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7383,6 +7922,12 @@
         },
         "visible": {
           "$ref": "#/definitions/property-visible"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7391,6 +7936,12 @@
         },
         "^[vV][iI][sS][iI][bB][lL][eE]$": {
           "$ref": "#/definitions/property-visible"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7407,6 +7958,12 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-nested-4"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7418,6 +7975,12 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-nested-4"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7434,6 +7997,12 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-nested-4"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7445,6 +8014,12 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-nested-4"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7461,6 +8036,12 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-nested-4"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7472,6 +8053,12 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-nested-4"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7488,6 +8075,12 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-nested-4"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7499,6 +8092,12 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-nested-4"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7512,6 +8111,12 @@
         },
         "visible": {
           "$ref": "#/definitions/property-visible"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7520,6 +8125,12 @@
         },
         "^[vV][iI][sS][iI][bB][lL][eE]$": {
           "$ref": "#/definitions/property-visible"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7548,6 +8159,12 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-13"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7571,6 +8188,12 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-13"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7611,6 +8234,9 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-nested-3"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7646,6 +8272,9 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-nested-3"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7686,6 +8315,9 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-nested-3"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7721,6 +8353,9 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-nested-3"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7761,6 +8396,9 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-nested-3"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7796,6 +8434,9 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-nested-3"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7836,6 +8477,9 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-nested-3"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7871,6 +8515,9 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-nested-3"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -7908,6 +8555,9 @@
         },
         "case": {
           "$ref": "#/definitions/property-case"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -7940,6 +8590,9 @@
         },
         "^[cC][aA][sS][eE]$": {
           "$ref": "#/definitions/property-case"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8004,6 +8657,9 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-14"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8063,6 +8719,9 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-14"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8130,6 +8789,9 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-4"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8150,6 +8812,9 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-4"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8191,6 +8856,9 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-4"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8214,6 +8882,9 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-4"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8236,6 +8907,9 @@
         },
         "visible": {
           "$ref": "#/definitions/property-visible"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8253,6 +8927,9 @@
         },
         "^[vV][iI][sS][iI][bB][lL][eE]$": {
           "$ref": "#/definitions/property-visible"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8278,6 +8955,9 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-nested-8"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8298,6 +8978,9 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-nested-8"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8320,6 +9003,9 @@
         },
         "visible": {
           "$ref": "#/definitions/property-visible"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8337,6 +9023,9 @@
         },
         "^[vV][iI][sS][iI][bB][lL][eE]$": {
           "$ref": "#/definitions/property-visible"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8365,6 +9054,9 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-9"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8388,6 +9080,9 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-9"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8398,11 +9093,23 @@
       "properties": {
         "autoHide": {
           "$ref": "#/definitions/property-autoHide"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
         "^[aA][uU][tT][oO][hH][iI][dD][eE]$": {
           "$ref": "#/definitions/property-autoHide"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8416,6 +9123,12 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-nested-9"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8424,6 +9137,12 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-nested-9"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8434,11 +9153,23 @@
       "properties": {
         "autoHide": {
           "$ref": "#/definitions/property-autoHide"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
         "^[aA][uU][tT][oO][hH][iI][dD][eE]$": {
           "$ref": "#/definitions/property-autoHide"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8470,6 +9201,12 @@
         },
         "pressed": {
           "$ref": "#/definitions/state-pressed-10"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8496,6 +9233,12 @@
         },
         "^[pP][rR][eE][sS][sS][eE][dD]$": {
           "$ref": "#/definitions/state-pressed-10"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8549,6 +9292,9 @@
         },
         "border": {
           "$ref": "#/definitions/composite-border-width-color"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8563,6 +9309,9 @@
         },
         "^[bB][oO][rR][dD][eE][rR]$": {
           "$ref": "#/definitions/composite-border-width-color"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8623,11 +9372,23 @@
       "properties": {
         "background": {
           "$ref": "#/definitions/property-background"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
         "^[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD]$": {
           "$ref": "#/definitions/property-background"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8641,6 +9402,12 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-nested-5"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8649,6 +9416,12 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-nested-5"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8659,11 +9432,23 @@
       "properties": {
         "background": {
           "$ref": "#/definitions/property-background"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
         "^[bB][aA][cC][kK][gG][rR][oO][uU][nN][dD]$": {
           "$ref": "#/definitions/property-background"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8680,6 +9465,12 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-17"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8691,6 +9482,12 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-17"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8707,6 +9504,9 @@
         },
         "scrollBarOutside": {
           "$ref": "#/definitions/property-scrollBarOutside"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8718,6 +9518,9 @@
         },
         "^[sS][cC][rR][oO][lL][lL][bB][aA][rR][oO][uU][tT][sS][iI][dD][eE]$": {
           "$ref": "#/definitions/property-scrollBarOutside"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8737,6 +9540,9 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-nested-6"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8751,6 +9557,9 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-nested-6"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8767,6 +9576,9 @@
         },
         "scrollBarOutside": {
           "$ref": "#/definitions/property-scrollBarOutside"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8778,6 +9590,9 @@
         },
         "^[sS][cC][rR][oO][lL][lL][bB][aA][rR][oO][uU][tT][sS][iI][dD][eE]$": {
           "$ref": "#/definitions/property-scrollBarOutside"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8812,6 +9627,9 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-18"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8841,6 +9659,9 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-18"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8888,6 +9709,12 @@
         },
         "text": {
           "$ref": "#/definitions/property-text"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8896,6 +9723,12 @@
         },
         "^[tT][eE][xX][tT]$": {
           "$ref": "#/definitions/property-text"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8912,6 +9745,12 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-nested-7"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8923,6 +9762,12 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-nested-7"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8936,6 +9781,12 @@
         },
         "text": {
           "$ref": "#/definitions/property-text"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8944,6 +9795,12 @@
         },
         "^[tT][eE][xX][tT]$": {
           "$ref": "#/definitions/property-text"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8963,6 +9820,12 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-19"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -8977,6 +9840,12 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-19"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -8996,6 +9865,9 @@
         },
         "radius": {
           "$ref": "#/definitions/property-radius"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9010,6 +9882,9 @@
         },
         "^[rR][aA][dD][iI][uU][sS]$": {
           "$ref": "#/definitions/property-radius"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9032,6 +9907,9 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-nested-8"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9049,6 +9927,9 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-nested-8"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9068,6 +9949,9 @@
         },
         "radius": {
           "$ref": "#/definitions/property-radius"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9082,6 +9966,9 @@
         },
         "^[rR][aA][dD][iI][uU][sS]$": {
           "$ref": "#/definitions/property-radius"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9113,6 +10000,9 @@
         },
         "hover": {
           "$ref": "#/definitions/state-hover-20"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9139,6 +10029,9 @@
         },
         "^[hH][oO][vV][eE][rR]$": {
           "$ref": "#/definitions/state-hover-20"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9189,6 +10082,9 @@
         },
         "border": {
           "$ref": "#/definitions/composite-border-color"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9200,6 +10096,9 @@
         },
         "^[bB][oO][rR][dD][eE][rR]$": {
           "$ref": "#/definitions/composite-border-color"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9216,6 +10115,9 @@
         },
         "border": {
           "$ref": "#/definitions/composite-border-color"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9227,6 +10129,9 @@
         },
         "^[bB][oO][rR][dD][eE][rR]$": {
           "$ref": "#/definitions/composite-border-color"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9249,6 +10154,9 @@
         },
         "disabled": {
           "$ref": "#/definitions/state-disabled-nested-2"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9266,6 +10174,9 @@
         },
         "^[dD][iI][sS][aA][bB][lL][eE][dD]$": {
           "$ref": "#/definitions/state-disabled-nested-2"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9285,6 +10196,9 @@
         },
         "disabled": {
           "$ref": "#/definitions/state-disabled-nested-2"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9299,6 +10213,9 @@
         },
         "^[dD][iI][sS][aA][bB][lL][eE][dD]$": {
           "$ref": "#/definitions/state-disabled-nested-2"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9315,6 +10232,9 @@
         },
         "border": {
           "$ref": "#/definitions/composite-border-color"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9326,6 +10246,9 @@
         },
         "^[bB][oO][rR][dD][eE][rR]$": {
           "$ref": "#/definitions/composite-border-color"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9351,6 +10274,9 @@
         },
         "disabled": {
           "$ref": "#/definitions/state-disabled-2"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9371,6 +10297,9 @@
         },
         "^[dD][iI][sS][aA][bB][lL][eE][dD]$": {
           "$ref": "#/definitions/state-disabled-2"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9396,6 +10325,9 @@
         },
         "disabled": {
           "$ref": "#/definitions/state-disabled-2"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9416,6 +10348,9 @@
         },
         "^[dD][iI][sS][aA][bB][lL][eE][dD]$": {
           "$ref": "#/definitions/state-disabled-2"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9441,6 +10376,9 @@
         },
         "disabled": {
           "$ref": "#/definitions/state-disabled-2"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9461,6 +10399,9 @@
         },
         "^[dD][iI][sS][aA][bB][lL][eE][dD]$": {
           "$ref": "#/definitions/state-disabled-2"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9486,6 +10427,9 @@
         },
         "disabled": {
           "$ref": "#/definitions/state-disabled-2"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9506,6 +10450,9 @@
         },
         "^[dD][iI][sS][aA][bB][lL][eE][dD]$": {
           "$ref": "#/definitions/state-disabled-2"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9531,6 +10478,9 @@
         },
         "disabled": {
           "$ref": "#/definitions/state-disabled-2"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9551,6 +10501,9 @@
         },
         "^[dD][iI][sS][aA][bB][lL][eE][dD]$": {
           "$ref": "#/definitions/state-disabled-2"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9736,11 +10689,23 @@
       "properties": {
         "text": {
           "$ref": "#/definitions/property-text"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
         "^[tT][eE][xX][tT]$": {
           "$ref": "#/definitions/property-text"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9754,6 +10719,12 @@
         },
         "disabled": {
           "$ref": "#/definitions/state-disabled-nested-3"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9762,6 +10733,12 @@
         },
         "^[dD][iI][sS][aA][bB][lL][eE][dD]$": {
           "$ref": "#/definitions/state-disabled-nested-3"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9772,11 +10749,23 @@
       "properties": {
         "text": {
           "$ref": "#/definitions/property-text"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
         "^[tT][eE][xX][tT]$": {
           "$ref": "#/definitions/property-text"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9793,6 +10782,12 @@
         },
         "disabled": {
           "$ref": "#/definitions/state-disabled-3"
+        },
+        "border": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9804,6 +10799,12 @@
         },
         "^[dD][iI][sS][aA][bB][lL][eE][dD]$": {
           "$ref": "#/definitions/state-disabled-3"
+        },
+        "^[bB][oO][rR][dD][eE][rR]$": {
+          "$ref": "#/definitions/composite-border-none"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9829,6 +10830,9 @@
         },
         "text": {
           "$ref": "#/definitions/property-text"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9849,6 +10853,9 @@
         },
         "^[tT][eE][xX][tT]$": {
           "$ref": "#/definitions/property-text"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9877,6 +10884,9 @@
         },
         "disabled": {
           "$ref": "#/definitions/state-disabled-nested-4"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9900,6 +10910,9 @@
         },
         "^[dD][iI][sS][aA][bB][lL][eE][dD]$": {
           "$ref": "#/definitions/state-disabled-nested-4"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9925,6 +10938,9 @@
         },
         "text": {
           "$ref": "#/definitions/property-text"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -9945,6 +10961,9 @@
         },
         "^[tT][eE][xX][tT]$": {
           "$ref": "#/definitions/property-text"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -9985,6 +11004,9 @@
         },
         "disabled": {
           "$ref": "#/definitions/state-disabled-4"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -10020,6 +11042,9 @@
         },
         "^[dD][iI][sS][aA][bB][lL][eE][dD]$": {
           "$ref": "#/definitions/state-disabled-4"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
@@ -10076,6 +11101,9 @@
         },
         "radius": {
           "$ref": "#/definitions/property-radius"
+        },
+        "accent": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "patternProperties": {
@@ -10093,6 +11121,9 @@
         },
         "^[rR][aA][dD][iI][uU][sS]$": {
           "$ref": "#/definitions/property-radius"
+        },
+        "^[aA][cC][cC][eE][nN][tT]$": {
+          "$ref": "#/definitions/composite-accent-none"
         }
       },
       "additionalProperties": false
