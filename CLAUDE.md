@@ -43,6 +43,13 @@ does not cover it, and the injector validates by hand rather than against it: th
 written format and the arbiter, and `ScenarioValidator` plus `JsonScenarioParser` are what enforce
 it. The two move together or authors get completion for a field the tool drops.
 
+## theme.schema.json
+
+A theme file (`themes/*.json` in a package, or a controller's own theme). Unlike the others it is GENERATED, not hand-written: 
+`@client`'s `ThemeSchema` writes it from `ThemeLanguage`, the default colour set and the icon sets, and the copy here is the 
+one the client pins (`tests/NeoRadar.Core.Tests/Theme/theme.schema.json`, held equal by `ThemeSchemaTests`). Never edit it by 
+hand: change the language in `@client`, regenerate with `NEORADAR_WRITE_THEME_SCHEMA=1`, and copy the file here in the same piece of work.
+
 ## Keeping up with @client
 
 `@client` is the arbiter, and nothing structural binds the two, so a property added to a config
