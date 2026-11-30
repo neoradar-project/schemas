@@ -29,9 +29,9 @@ never bypass signing), made only when asked and never pushed unless asked; no co
 ## What this repo is
 
 The JSON Schemas for the NeoRadar package format: `package/manifest.schema.json`,
-`profile.schema.json`, `systems/{expressions,labels,lists,mapstyle,policy,shapes,targets}.schema.json`,
-the `datasets/` files, `injector/scenario.schema.json`, and the sector source's `data/` files. No
-code, no build, no tests. Consumers: source sector files (`@sectorsrc`) reference them by raw
+`profile.schema.json`, `theme.schema.json`,
+`systems/{expressions,labels,lists,mapstyle,policy,shapes,targets}.schema.json`, the `datasets/` files,
+`injector/scenario.schema.json`, and the sector source's `data/` files. No code, no build, no tests. Consumers: source sector files (`@sectorsrc`) reference them by raw
 URL on `main` (`.../schemas/refs/heads/main/systems/targets.schema.json`), so authors' editors
 validate live; `@cli` builds those files into packages; `@client` parses the same files at load
 time (`Package/`, `Utils/Expressions/`) and is the real arbiter of what a package may hold.
@@ -45,10 +45,14 @@ it. The two move together or authors get completion for a field the tool drops.
 
 ## theme.schema.json
 
-A theme file (`themes/*.json` in a package, or a controller's own theme). Unlike the others it is GENERATED, not hand-written: 
-`@client`'s `ThemeSchema` writes it from `ThemeLanguage`, the default colour set and the icon sets, and the copy here is the 
-one the client pins (`tests/NeoRadar.Core.Tests/Theme/theme.schema.json`, held equal by `ThemeSchemaTests`). Never edit it by 
-hand: change the language in `@client`, regenerate with `NEORADAR_WRITE_THEME_SCHEMA=1`, and copy the file here in the same piece of work.
+A theme file (`themes/*.json` in a package, or a controller's own theme). Unlike the others it is
+GENERATED, not hand-written: `@client`'s `ThemeSchema` writes it from `ThemeLanguage`, the default
+colour set and `ThemeLanguage.IconSets`, and the copy here is the one the client pins
+(`tests/NeoRadar.Core.Tests/Theme/theme.schema.json`, held equal by `ThemeSchemaTests`). Never edit it
+by hand: change the language in `@client`, regenerate with `NEORADAR_WRITE_THEME_SCHEMA=1`, copy the
+file here in the same piece of work, and rerun the tests until they pass. What the generator writes by
+hand (the structure of a block, the root keys, the colour patterns) is pinned by
+`ThemeSchemaStructureTests` and `ThemeSchemaFacesAndColoursTests`.
 
 ## Keeping up with @client
 
@@ -64,7 +68,8 @@ enum half (below). It resolves this repo through
 property names and the matching models' `[JsonPropertyName]` names are the same SET - both
 directions, so a schema advertising something the parser ignores fails too. It checks presence
 only: types, ranges, enums and descriptions carry intent no C# property expresses, which is why
-these schemas stay hand-written rather than generated. `mapstyle.schema.json` and a manifest layer's
+these schemas are hand-written rather than generated; `theme.schema.json` is the one exception, above.
+`mapstyle.schema.json` and a manifest layer's
 `defaultStyle` have no case there because `MapStyleParser` reads them by hand; their guard is the
 reader itself (`MapStyleSchemaPinTests` and `ManifestSchemaPinTests` write every key the pinned schema
 offers and fail on one the reader never asks for, and a package writing such a key gets an `UnreadKey`
