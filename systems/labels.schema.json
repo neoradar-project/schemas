@@ -934,6 +934,7 @@
                     "metarQNHUnit",
                     "metarVisibility",
                     "metarVisibilityUnit",
+                    "metarRVR",
                     "metarVisibilityString",
                     "metarTemperature",
                     "metarDewpoint",
