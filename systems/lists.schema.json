@@ -175,6 +175,10 @@
                           "lostReason",
                           "lostChecked",
                           "lostDestinationDistanceNm",
+                          "runwayChangePending",
+                          "runwayChangeMinutes",
+                          "isLastDeparture",
+                          "isLastArrival",
                           "positionAgeMs",
                           "isInCoverage",
                           "radarCoverage",
@@ -685,6 +689,26 @@
                               "type": "string",
                               "const": "lostDestinationDistanceNm",
                               "description": "Whole nautical miles from where the flight was lost to its destination aerodrome; empty while it is not lost or either place is unknown. TopSky's optional 5 nm destination filter is a list filter on it."
+                            },
+                            {
+                              "type": "string",
+                              "const": "runwayChangePending",
+                              "description": "1 while a runway change is planned at the aircraft's departure or arrival airport, else 0"
+                            },
+                            {
+                              "type": "string",
+                              "const": "runwayChangeMinutes",
+                              "description": "Whole minutes, rounded up, until the planned runway change at the aircraft's departure or arrival airport takes effect, the nearer if both have one; 0 once its time has passed; empty while neither has a plan"
+                            },
+                            {
+                              "type": "string",
+                              "const": "isLastDeparture",
+                              "description": "1 when the aircraft is the last departure named by the runway change planned at its departure airport, else 0"
+                            },
+                            {
+                              "type": "string",
+                              "const": "isLastArrival",
+                              "description": "1 when the aircraft is the last arrival named by the runway change planned at its arrival airport, else 0"
                             },
                             {
                               "type": "string",
