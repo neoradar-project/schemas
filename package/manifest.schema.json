@@ -371,29 +371,32 @@
     },
     "remoteSource": {
       "type": "object",
+      "description": "Written by the client when it installs a vAcc's package from the server's list; never authored. A package without it is a local package and never updates.",
       "properties": {
-        "providerUrl": {
-          "type": "string"
+        "vacc": {
+          "type": "string",
+          "description": "The id of the vAcc whose package this is, as the server's list names it (for example \"lfxx\")."
         },
-        "providerId": {
-          "type": "string"
-        },
-        "providerName": {
-          "type": "string"
+        "manifestUrl": {
+          "type": "string",
+          "description": "The vAcc's manifest URL the package was last installed or updated from. The client rewrites it when the vAcc's URL changes in the server's list."
         },
         "downloadedAt": {
-          "type": "string"
+          "type": "string",
+          "description": "When the package was first installed, as an ISO 8601 time."
         },
         "updatedAt": {
-          "type": "string"
+          "type": "string",
+          "description": "When the package was last installed or updated, as an ISO 8601 time."
         },
         "version": {
-          "type": "string"
+          "type": "string",
+          "description": "The package version installed from the vAcc."
         }
       },
       "required": [
-        "providerUrl",
-        "providerName",
+        "vacc",
+        "manifestUrl",
         "version"
       ],
       "additionalProperties": false
