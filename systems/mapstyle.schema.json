@@ -7,7 +7,17 @@
     },
     "theme": {
       "type": "string",
-      "description": "The theme this system suggests, by name. The client applies it only while the controller has chosen no theme and pinned none to this system. The package's own theme of that name is taken first (a file in its themes folder), then a built-in theme, then one the controller installed. A name the client has none of is told in client.log and the client draws in Default."
+      "anyOf": [
+        {
+          "not": {
+            "pattern": "^plugin:"
+          }
+        },
+        {
+          "pattern": "^plugin:.+:THEME_.+$"
+        }
+      ],
+      "description": "The theme this system suggests, by name or as a plugin's theme. The client applies it only while the controller has chosen no theme and pinned none to this system. A name is matched to the package's own theme of that name first (a file in its themes folder), then a built-in theme, then one the controller installed. A plugin's theme is written plugin:{plugin}:THEME_{name}, the plugin's manifest name and the theme's name; it is passed over until that plugin is loaded and registers the theme, and while the controller has turned on the default design. A name the client has none of is told in client.log and the client draws in Default."
     },
     "rdf": {
       "type": "object",
