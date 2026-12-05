@@ -1043,6 +1043,7 @@
                         "type": "string",
                         "enum": [
                           "frequencyCallsign",
+                          "frequencyIdentifier",
                           "frequencyHz",
                           "frequencyMHz",
                           "frequencyLastReceivedCallsigns",
