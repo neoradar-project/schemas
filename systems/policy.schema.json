@@ -269,6 +269,12 @@
               "minimum": 1,
               "default": 5,
               "description": "How long a point-out stays on the receiving controller's screen. Nothing on the wire ends it, so time does; zero is a load error."
+            },
+            "pairWindowS": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 2,
+              "description": "Two point-outs from one controller within this many seconds are a pair, read as pointedOutWith; zero pairs none."
             }
           },
           "additionalProperties": false
@@ -3448,6 +3454,23 @@
             }
           },
           "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "handover": {
+      "type": "object",
+      "description": "Handing a position over: every held flight handed to one controller as ordinary handoffs. Every key is optional.",
+      "properties": {
+        "announce": {
+          "type": "string",
+          "description": "The line posted on the primary frequency as a handover starts, sent as written; absent posts none."
+        },
+        "spacingMs": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 250,
+          "description": "The least time between two handoffs of one handover; zero is a load error."
         }
       },
       "additionalProperties": false
