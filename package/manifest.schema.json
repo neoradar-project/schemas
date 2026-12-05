@@ -401,6 +401,11 @@
       ],
       "additionalProperties": false
     },
+    "profilesRevision": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Written by the client when it installs or updates the package from a vAcc: the profiles-only release revision of the installed version; never authored. Missing means 0."
+    },
     "altitudeFormat": {
       "$ref": "#/$defs/altitudeFormat"
     },

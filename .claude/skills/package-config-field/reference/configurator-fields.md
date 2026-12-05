@@ -204,7 +204,7 @@ to the repository's by `ManifestSchemaPinTests`), `ManifestFieldsSchemaTests` an
 the system files). Particular to the manifest:
 
 - **A key the client writes while the package is in use is never a field.** `lastActiveProfile`,
-  `plugins`, `ignorePaths`, `remoteSource`, `installedFiles` and `lastOpened` are
+  `plugins`, `ignorePaths`, `remoteSource`, `installedFiles`, `lastOpened` and `profilesRevision` are
   `ManifestFields.WrittenByTheClient`: named by the schema as the client writes them and excused in
   `NotEdited` as the client's, and a save takes each from the file as it is on disk then, because the client
   patches them under an open Configurator. A new key the client writes at run time is added to
