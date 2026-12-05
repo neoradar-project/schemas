@@ -108,6 +108,7 @@
                           "plannedFlightLevel",
                           "plannedLevelIsVfr",
                           "rmk",
+                          "remarks",
                           "flightTimeHours",
                           "flightTimeMinutes",
                           "fuelTimeHours",
