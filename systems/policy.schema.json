@@ -3501,14 +3501,18 @@
       "properties": {
         "kinds": {
           "type": "object",
-          "description": "The kinds of note this vAcc uses, by code. A package that names none refuses a new note.",
+          "description": "The kinds of note this vAcc uses, by code. A package that names none refuses a new note. A code is not blank.",
+          "propertyNames": {
+            "pattern": "\\S"
+          },
           "additionalProperties": {
             "type": "object",
             "properties": {
               "title": {
                 "type": "string",
                 "minLength": 1,
-                "description": "The kind's words, shown in a note list's noteKindTitle and as the editor's choice for the kind."
+                "pattern": "\\S",
+                "description": "The kind's words, shown in a note list's noteKindTitle and as the editor's choice for the kind. Not blank."
               },
               "protects": {
                 "type": "boolean",

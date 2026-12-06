@@ -2353,72 +2353,13 @@
           "maxItems": 3,
           "items": [
             {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "const": "==",
-                  "description": "Equality operator"
-                },
-                {
-                  "type": "string",
-                  "const": "!=",
-                  "description": "Inequality operator"
-                },
-                {
-                  "type": "string",
-                  "const": "<",
-                  "description": "Less than operator, only works with numbers"
-                },
-                {
-                  "type": "string",
-                  "const": "<=",
-                  "description": "Less than or equal to operator, only works with numbers"
-                },
-                {
-                  "type": "string",
-                  "const": ">",
-                  "description": "Greater than operator, only works with numbers"
-                },
-                {
-                  "type": "string",
-                  "const": ">=",
-                  "description": "Greater than or equal to operator, only works with numbers"
-                },
-                {
-                  "type": "string",
-                  "const": "beginsWith",
-                  "description": "String begins with operator"
-                },
-                {
-                  "type": "string",
-                  "const": "endsWith",
-                  "description": "String ends with operator"
-                },
-                {
-                  "type": "string",
-                  "const": "contains",
-                  "description": "String contains operator"
-                },
-                {
-                  "type": "string",
-                  "const": "has",
-                  "description": "Whole entry operator: the key's value, split on spaces, holds the value as one entry"
-                },
-                {
-                  "type": "string",
-                  "const": "in",
-                  "description": "One of operator: the key's value is one of the space-separated entries of the value"
-                }
-              ]
+              "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/0/items/0"
             },
             {
               "$ref": "#/$defs/noteRowKey"
             },
             {
-              "type": [
-                "string",
-                "number"
-              ]
+              "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/0/items/2"
             }
           ]
         },
@@ -2428,23 +2369,7 @@
           "maxItems": 2,
           "items": [
             {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "const": "AND",
-                  "description": "Logical AND operator"
-                },
-                {
-                  "type": "string",
-                  "const": "OR",
-                  "description": "Logical OR operator"
-                },
-                {
-                  "type": "string",
-                  "const": "NOT",
-                  "description": "Logical NOT operator: true when none of the listed conditions is true"
-                }
-              ]
+              "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/1/items/0"
             },
             {
               "type": "array",
@@ -2454,8 +2379,7 @@
                     "$ref": "#/$defs/noteCondition"
                   },
                   {
-                    "type": "string",
-                    "pattern": "^\\$[A-z0-9_-]+"
+                    "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/1/items/1/items/anyOf/1"
                   }
                 ]
               }
@@ -2468,21 +2392,10 @@
           "maxItems": 3,
           "items": [
             {
-              "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/1/items/0"
+              "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/2/items/0"
             },
             {
-              "anyOf": [
-                {
-                  "type": "string",
-                  "const": "notEmpty",
-                  "description": "Logical NOT EMPTY operator"
-                },
-                {
-                  "type": "string",
-                  "const": "isEmpty",
-                  "description": "Logical IS EMPTY operator"
-                }
-              ]
+              "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/2/items/1"
             },
             {
               "$ref": "#/$defs/noteRowKey"
@@ -2495,7 +2408,7 @@
           "maxItems": 2,
           "items": [
             {
-              "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/2/items/1"
+              "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/3/items/0"
             },
             {
               "$ref": "#/$defs/noteRowKey"
@@ -2503,63 +2416,10 @@
           ]
         },
         {
-          "type": "array",
-          "maxItems": 0,
-          "description": "[]: the condition that always holds, as an absent one does where absence applies."
+          "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/4"
         },
         {
-          "type": "array",
-          "minItems": 3,
-          "maxItems": 3,
-          "items": [
-            {
-              "const": "within"
-            },
-            {
-              "type": "string",
-              "minLength": 1,
-              "description": "The time zone the times are in: an IANA id such as Europe/London, or UTC."
-            },
-            {
-              "type": "object",
-              "required": [
-                "from",
-                "to",
-                "days",
-                "start",
-                "end"
-              ],
-              "additionalProperties": false,
-              "properties": {
-                "from": {
-                  "type": "string",
-                  "pattern": "^([0-9]{2})?(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])$",
-                  "description": "The first day a window may start: MMDD for a period every year, YYMMDD for a single one."
-                },
-                "to": {
-                  "type": "string",
-                  "pattern": "^([0-9]{2})?(0[1-9]|1[0-2])(0[1-9]|[12][0-9]|3[01])$",
-                  "description": "The last day a window may start, in the same form as from. A yearly period may run over the new year."
-                },
-                "days": {
-                  "type": "string",
-                  "pattern": "^(0|[1-7]+)$",
-                  "description": "The weekdays a window may start on, 1 Monday to 7 Sunday, or 0 to run from start on the first day to end on the last."
-                },
-                "start": {
-                  "type": "string",
-                  "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
-                  "description": "HH:MM."
-                },
-                "end": {
-                  "type": "string",
-                  "pattern": "^(([01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
-                  "description": "HH:MM, up to 24:00. At or before start, the window ends on the following day."
-                }
-              }
-            }
-          ],
-          "description": "A time window, TopSky's activation schedule: [\"within\", zone, {from, to, days, start, end}]. A window that passes midnight stays until its end on the following day."
+          "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/5"
         }
       ]
     },
