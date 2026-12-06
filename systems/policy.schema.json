@@ -3475,6 +3475,61 @@
       },
       "additionalProperties": false
     },
+    "holds": {
+      "type": "object",
+      "description": "The hold palette: the pane that shows each served hold's holders and level ladder. Every key is optional.",
+      "properties": {
+        "palette": {
+          "type": "object",
+          "description": "How the palette lays out a hold's level ladder.",
+          "properties": {
+            "levelStepFt": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1000,
+              "description": "Feet between two rows of a hold's ladder, and what a holder's level slot is rounded to; zero or less is a load error. 1000 when absent."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "notes": {
+      "type": "object",
+      "description": "Information strips: the notes a controller makes for the session, which stay on this client. Every key is optional.",
+      "properties": {
+        "kinds": {
+          "type": "object",
+          "description": "The kinds of note this vAcc uses, by code. A package that names none refuses a new note.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The kind's words, shown in a note list's noteKindTitle and as the editor's choice for the kind."
+              },
+              "protects": {
+                "type": "boolean",
+                "default": false,
+                "description": "Marks a kind conflict tools will protect once they can; until then it is drawn as any note and the package check says it protects nothing yet."
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "expiredKeepMinutes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How long a note stays after its untilTime has passed, in minutes; zero removes it at once. Absent keeps an expired note until it is deleted."
+        }
+      },
+      "additionalProperties": false
+    },
     "menus": {
       "type": "object",
       "description": "What the aircraft menus open on. Every key is optional and an absent one keeps the client's value.",
