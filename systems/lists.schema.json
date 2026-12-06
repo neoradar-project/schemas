@@ -2103,7 +2103,8 @@
           "atc",
           "frequency",
           "area",
-          "net"
+          "net",
+          "note"
         ],
         "default": "aircraft"
       },
