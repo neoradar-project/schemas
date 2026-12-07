@@ -944,6 +944,11 @@
                     },
                     {
                       "type": "string",
+                      "const": "isInsideMyAirspace",
+                      "description": "The flight is inside a volume we work now, by the geometry, whoever owns it."
+                    },
+                    {
+                      "type": "string",
                       "const": "isConcerned",
                       "description": "Predicted to enter an owned sector."
                     }
