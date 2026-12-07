@@ -2103,7 +2103,8 @@
           "atc",
           "frequency",
           "area",
-          "net"
+          "net",
+          "note"
         ],
         "default": "aircraft"
       },
@@ -2261,6 +2262,55 @@
         "additionalProperties": false
       }
     },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "type": {
+              "const": "note"
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        "then": {
+          "properties": {
+            "filterExpressions": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/noteCondition"
+                },
+                {
+                  "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/1/items/1/items/anyOf/1"
+                }
+              ]
+            },
+            "columns": {
+              "items": {
+                "properties": {
+                  "tagItem": {
+                    "properties": {
+                      "itemName": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/noteRowKey"
+                          },
+                          {
+                            "type": "string"
+                          }
+                        ],
+                        "description": "The name of the item to be displayed."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
     "required": [
       "name",
       "columns"
@@ -2269,6 +2319,110 @@
   },
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$defs": {
+    "noteRowKey": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "noteKind",
+            "noteKindTitle",
+            "noteText",
+            "noteFix",
+            "noteLowerLevel",
+            "noteUpperLevel",
+            "noteUntilTime",
+            "noteIsExpired",
+            "noteAreaId"
+          ],
+          "description": "A note list row, one note of this session: noteKind (the code of its kind in notes.kinds), noteKindTitle, noteText, noteFix (empty when none), noteLowerLevel and noteUpperLevel (feet, empty when none), noteUntilTime (UTC HH:mm, empty when none), noteIsExpired (1 or 0) and noteAreaId. Only a list of type note reads them."
+        },
+        {
+          "type": "string",
+          "pattern": "^plugin:[^:]+:.+$"
+        },
+        {
+          "type": "string"
+        }
+      ]
+    },
+    "noteCondition": {
+      "anyOf": [
+        {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": [
+            {
+              "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/0/items/0"
+            },
+            {
+              "$ref": "#/$defs/noteRowKey"
+            },
+            {
+              "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/0/items/2"
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": [
+            {
+              "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/1/items/0"
+            },
+            {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/noteCondition"
+                  },
+                  {
+                    "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/1/items/1/items/anyOf/1"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": [
+            {
+              "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/2/items/0"
+            },
+            {
+              "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/2/items/1"
+            },
+            {
+              "$ref": "#/$defs/noteRowKey"
+            }
+          ]
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": [
+            {
+              "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/3/items/0"
+            },
+            {
+              "$ref": "#/$defs/noteRowKey"
+            }
+          ]
+        },
+        {
+          "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/4"
+        },
+        {
+          "$ref": "#/items/properties/filterExpressions/anyOf/0/anyOf/5"
+        }
+      ]
+    },
     "altitudeFormat": {
       "type": "object",
       "additionalProperties": false,
