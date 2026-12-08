@@ -966,6 +966,11 @@
                             },
                             {
                               "type": "string",
+                              "const": "isHighlighted",
+                              "description": "The controller marked this track with the highlight click mode."
+                            },
+                            {
+                              "type": "string",
                               "const": "isIntruder",
                               "description": "Attention state is Intruder."
                             },
