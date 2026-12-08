@@ -735,6 +735,11 @@
         "endBearingTextColour": {
           "$ref": "#/properties/routeDraw/properties/lineStyle/properties/color",
           "description": "RGBA colour [r, g, b, a] or [r, g, b], each a whole number from 0 to 255, the alpha too (255 is opaque). Any other value reads as absent and the package check says so."
+        },
+        "aircraftBearing": {
+          "type": "boolean",
+          "default": false,
+          "description": "The measureDistance readout between two aircraft leads with the magnetic bearing from the first aircraft clicked to the second, then the distance, as 328 4.8. Not written, or false, it shows the distance alone, as 4.8 NM."
         }
       },
       "additionalProperties": false,
