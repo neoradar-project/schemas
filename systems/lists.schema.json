@@ -1,4 +1,7 @@
 {
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NeoRadar dynamic lists",
+  "description": "systems/lists.yaml (or .json): the lists every system shows. A system folder may hold its own, systems/<system>/lists.yaml, of the same shape: its lists are shown on that system alone, after the shared ones, and a list of the same name (without case) takes the shared one's place there. Absent, the system shows the shared lists.",
   "type": "array",
   "items": {
     "type": "object",
@@ -414,7 +417,7 @@
                           {
                             "type": "string",
                             "const": "transitionAltitude",
-                            "description": "Transition altitude (ft) of the profile the tag's view shows; a list or a net reads the main window's. No vAcc area's is read here: altitudeIsQnh follows those"
+                            "description": "Transition altitude (ft) the flight's altitude readout switches at: a vAcc area's holding it, else that of the profile the tag's view shows; a list or a net reads the main window's"
                           },
                           {
                             "type": "string",
@@ -970,6 +973,11 @@
                               "type": "string",
                               "const": "isRedundant",
                               "description": "Attention state is Redundant: handed off by us and accepted, still inside a volume we work."
+                            },
+                            {
+                              "type": "string",
+                              "const": "isInsideMyAirspace",
+                              "description": "The flight is inside a volume we work now, by the geometry, whoever owns it."
                             },
                             {
                               "type": "string",

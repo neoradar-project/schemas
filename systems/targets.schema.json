@@ -333,7 +333,7 @@
                                           {
                                             "type": "string",
                                             "const": "transitionAltitude",
-                                            "description": "Transition altitude (ft) of the profile the tag's view shows; a list or a net reads the main window's. No vAcc area's is read here: altitudeIsQnh follows those"
+                                            "description": "Transition altitude (ft) the flight's altitude readout switches at: a vAcc area's holding it, else that of the profile the tag's view shows; a list or a net reads the main window's"
                                           },
                                           {
                                             "type": "string",
